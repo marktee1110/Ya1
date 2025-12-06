@@ -1,0 +1,22 @@
+{
+  "name": "الحسابات المساحية - المهندس عمار يوسف",
+  "short_name": "الحسابات المساحية",
+  "description": "تطبيق الحسابات المساحية المتكامل للمهندس عمار يوسف مع حفظ النقاط، البحث، الفلترة، والتصدير إلى Excel",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#f0f0f0",
+  "theme_color": "#3498db",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

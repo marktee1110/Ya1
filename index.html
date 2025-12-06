@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>الحسابات المساحية - المهندس عمار يوسف</title>
+<link rel="stylesheet" href="index.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<!-- الواجهة الرئيسية -->
+<div id="mainInterface">
+  <h1>الحسابات المساحية</h1>
+  <h2>تصميم المهندس عمار يوسف</h2>
+  <button onclick="showProgram('p1')">حساب زاوية ومسافة (من إحداثيات)</button>
+  <button onclick="showProgram('p2')">حساب إحداثيات (من زاوية ومسافة)</button>
+  <button onclick="showProgram('p3')">التحقيق</button>
+  <button onclick="showProgram('pointsHistory')">النقاط المدخلة سابقاً</button>
+</div>
+
+<!-- اختيار الوقفة -->
+<div id="stationSelect" class="hidden">
+  <h1>اختر الوقفة للعمل عليها</h1>
+  <button onclick="selectStation(1)">الوقفة الأولى</button>
+  <button onclick="selectStation(2)">الوقفة الثانية</button>
+  <button onclick="selectStation(3)">الوقفة الثالثة</button>
+  <button onclick="selectStation(4)">الوقفة الرابعة</button>
+</div>
+
+<!-- البرنامج 1 -->
+<div id="p1" class="hidden programDiv">
+  <div class="topButtons">
+    <button class="clearButton" onclick="clearStation('p1')">مسح كل البيانات</button>
+    <button class="backButton" onclick="backToMain()">العودة للواجهة الرئيسية</button>
+    <button class="exportButton" onclick="exportExcel('p1')">تصدير Excel</button>
+  </div>
+  <h1>حساب زاوية ومسافة (من إحداثيات)</h1>
+
+  <!-- نقطة الوقوف -->
+  <div class="pointGroup">
+    <label>نقطة الوقوف:</label>
+    <input type="text" id="p1_stationName" placeholder="بحث وفلترة">
+    <input type="number" id="p1_px" placeholder="X" class="coordInput">
+    <input type="number" id="p1_py" placeholder="Y" class="coordInput">
+    <button onclick="savePoint('p1','station')">حفظ نقطة الوقوف</button>
+  </div>
+
+  <!-- نقطة الزيرو -->
+  <div class="pointGroup">
+    <label>نقطة الزيرو:</label>
+    <input type="text" id="p1_zeroName" placeholder="بحث وفلترة">
+    <input type="number" id="p1_zx" placeholder="X" class="coordInput">
+    <input type="number" id="p1_zy" placeholder="Y" class="coordInput">
+    <button onclick="savePoint('p1','zero')">حفظ نقطة الزيرو</button>
+  </div>
+
+  <hr>
+  <div>
+    <input type="number" id="p1_inputX" placeholder="ادخل X">
+    <input type="number" id="p1_inputY" placeholder="ادخل Y">
+    <button onclick="p1_addPoint()">إضافة النقطة</button>
+  </div>
+
+  <table id="p1_resultTable">
+    <thead>
+      <tr><th>رقم النقطة</th><th>X (م)</th><th>Y (م)</th><th>المسافة (م)</th><th>الزاوية (غراد)</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<!-- البرنامج 2 -->
+<div id="p2" class="hidden programDiv">
+  <div class="topButtons">
+    <button class="clearButton" onclick="clearStation('p2')">مسح كل البيانات</button>
+    <button class="backButton" onclick="backToMain()">العودة للواجهة الرئيسية</button>
+    <button class="exportButton" onclick="exportExcel('p2')">تصدير Excel</button>
+  </div>
+  <h1>حساب الإحداثيات من زاوية ومسافة</h1>
+
+  <!-- نقطة الوقوف -->
+  <div class="pointGroup">
+    <label>نقطة الوقوف:</label>
+    <input type="text" id="p2_stationName" placeholder="بحث وفلترة">
+    <input type="number" id="p2_px" placeholder="X" class="coordInput">
+    <input type="number" id="p2_py" placeholder="Y" class="coordInput">
+    <button onclick="savePoint('p2','station')">حفظ نقطة الوقوف</button>
+  </div>
+
+  <!-- نقطة الزيرو -->
+  <div class="pointGroup">
+    <label>نقطة الزيرو:</label>
+    <input type="text" id="p2_zeroName" placeholder="بحث وفلترة">
+    <input type="number" id="p2_zx" placeholder="X" class="coordInput">
+    <input type="number" id="p2_zy" placeholder="Y" class="coordInput">
+    <button onclick="savePoint('p2','zero')">حفظ نقطة الزيرو</button>
+  </div>
+
+  <hr>
+  <div>
+    <input type="number" id="p2_inputAngle" placeholder="ادخل الزاوية">
+    <input type="number" id="p2_inputDist" placeholder="ادخل المسافة">
+    <button onclick="p2_addPoint()">إضافة النقطة</button>
+  </div>
+
+  <table id="p2_resultTable">
+    <thead>
+      <tr><th>رقم النقطة</th><th>X (م)</th><th>Y (م)</th><th>المسافة (م)</th><th>الزاوية (غراد)</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<!-- البرنامج 3 - التحقيق -->
+<div id="p3" class="hidden programDiv">
+  <div class="topButtons">
+    <button class="clearButton" onclick="clearStation('p3')">مسح كل البيانات</button>
+    <button class="backButton" onclick="backToMain()">العودة للواجهة الرئيسية</button>
+    <button class="exportButton" onclick="exportExcel('p3')">تصدير Excel</button>
+  </div>
+  <h1>التحقيق</h1>
+
+  <!-- نقطة الوقوف -->
+  <div class="pointGroup">
+    <label>نقطة الوقوف:</label>
+    <input type="text" id="p3_stationName" placeholder="بحث وفلترة">
+    <input type="number" id="p3_px" placeholder="X" class="coordInput">
+    <input type="number" id="p3_py" placeholder="Y" class="coordInput">
+    <button onclick="savePoint('p3','station')">حفظ نقطة الوقوف</button>
+  </div>
+
+  <!-- نقطة الزيرو -->
+  <div class="pointGroup">
+    <label>نقطة الزيرو:</label>
+    <input type="text" id="p3_zeroName" placeholder="بحث وفلترة">
+    <input type="number" id="p3_zx" placeholder="X" class="coordInput">
+    <input type="number" id="p3_zy" placeholder="Y" class="coordInput">
+    <button onclick="savePoint('p3','zero')">حفظ نقطة الزيرو</button>
+  </div>
+
+  <hr>
+  <!-- إضافة نقطة جديدة -->
+  <div>
+    <label>إضافة نقطة تحقيق جديدة:</label><br>
+    <input type="text" id="p3_newName" placeholder="اسم النقطة">
+    <input type="number" id="p3_newX" placeholder="X" class="coordInput">
+    <input type="number" id="p3_newY" placeholder="Y" class="coordInput">
+    <button onclick="p3_addNewPoint()">حفظ النقطة</button>
+  </div>
+
+  <hr>
+  <div>
+    <label>اختر نقاط التحقيق:</label><br>
+    <select id="p3_selectPoints" multiple style="width:200px; height:100px;"></select><br>
+    <button onclick="p3_addPoint()">إضافة نقطة تحقق</button>
+  </div>
+
+  <table id="p3_resultTable">
+    <thead>
+      <tr><th>اسم النقطة</th><th>X (م)</th><th>Y (م)</th><th>المسافة (م)</th><th>الزاوية (غراد)</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<!-- النقاط المدخلة سابقاً -->
+<div id="pointsHistory" class="hidden programDiv">
+  <div class="topButtons">
+    <button class="backButton" onclick="backToMain()">العودة للواجهة الرئيسية</button>
+  </div>
+  <h1>النقاط المدخلة سابقاً</h1>
+  <input type="text" id="pointsHistorySearch" placeholder="بحث وفلترة">
+  <div id="pointsHistoryList"></div>
+  <table id="pointsHistoryTable">
+    <thead>
+      <tr><th>الاسم</th><th>X (م)</th><th>Y (م)</th><th>إلغاء</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<script src="index.js"></script>
+</body>
+</html>

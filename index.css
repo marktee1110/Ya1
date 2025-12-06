@@ -1,0 +1,19 @@
+body { font-family:'Tahoma',sans-serif; background:#f0f0f0; text-align:center; padding:10px; }
+h1 { font-size:18px; color:#2c3e50; margin-bottom:5px; }
+input, select { padding:5px; margin:5px; }
+button { padding:8px 18px; margin:8px; font-size:14px; border-radius:8px; border:none; background:#3498db; color:white; cursor:pointer; }
+button:hover { background:#217dbb; }
+table { margin:auto; border-collapse:collapse; width:90%; max-width:600px; margin-top:10px;}
+th, td { border:1px solid #ccc; padding:5px; text-align:center; }
+th { background:#3498db; color:white; }
+.hidden { display:none; }
+.topButtons { width:100%; display:flex; justify-content:space-between; margin-bottom:10px; }
+.backButton { padding:5px 10px; font-size:12px; border-radius:6px; background:#e74c3c; color:white; border:none; cursor:pointer; }
+.backButton:hover { background:#c0392b; }
+.clearButton { padding:5px 10px; font-size:12px; border-radius:6px; background:#f39c12; color:white; border:none; cursor:pointer; }
+.clearButton:hover { background:#d35400; }
+.exportButton { padding:5px 10px; font-size:12px; border-radius:6px; background:#27ae60; color:white; border:none; cursor:pointer; }
+.exportButton:hover { background:#1e8449; }
+.pointGroup { margin:10px 0; }
+.coordInput { width:70px; display:inline-block; }
+.programDiv { border:1px solid #ccc; padding:10px; margin:10px; border-radius:8px; background:#ffffff; }
